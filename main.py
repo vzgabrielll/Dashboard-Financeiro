@@ -1,8 +1,16 @@
 transferencias = []
 
 def adicionar_movimentacao():
+    while True:
+        try:
+            valor = input('Qual o valor da transação? ').replace(",", ".")
+            valor = float(valor)
+            break
+        except ValueError:
+            print('Valor inválido. digite um número, como 25,50.')
+
     movimentacao = {
-        "valor": float(input("Qual o valor da transação? ")),
+        "valor": valor,
         "tipo": input("Qual o tipo da transação? "),
         "data": input("Qual a data da transação? "),
         "descrição": input("Descreva a transação: "),
