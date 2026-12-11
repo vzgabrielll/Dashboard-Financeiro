@@ -1,3 +1,5 @@
+import math
+
 transferencias = []
 
 def adicionar_movimentacao():
@@ -5,7 +7,9 @@ def adicionar_movimentacao():
         try:
             valor = input('Qual o valor da transação? ').replace(",", ".")
             valor = float(valor)
-            break
+            if valor > 0 and math.isfinite(valor):
+                break
+            print('Somente valores acima de zero são aceitos.')
         except ValueError:
             print('Valor inválido. digite um número, como 25,50.')
 
