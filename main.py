@@ -2,6 +2,19 @@ import math
 
 transferencias = []
 
+def escolher_tipo():
+    while True:
+        tipo = input(
+            "Qual o tipo da movimentação? (entrada/saída): "
+        ).strip().lower()
+
+        if tipo == "entrada":
+            return tipo            
+        elif tipo in ("saída", "saida"):
+            return tipo
+        else:
+            print("Opção inválida, digite entrada ou saída.")
+
 def adicionar_movimentacao():
     while True:
         try:
@@ -15,7 +28,7 @@ def adicionar_movimentacao():
 
     movimentacao = {
         "valor": valor,
-        "tipo": input("Qual o tipo da transação? "),
+        "tipo": escolher_tipo(),
         "data": input("Qual a data da transação? "),
         "descrição": input("Descreva a transação: "),
         "categoria": input("Qual a categoria da transação? "),
