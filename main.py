@@ -2,6 +2,17 @@ import math
 
 transferencias = []
 
+def definir_status():
+    while True:
+        status = input(
+            "Qual o status da transação? (Pago/Pendente/Atrasado): "
+        ).strip().lower()
+
+        if status in ("pago", "pendente", "atrasado"):
+            return status
+        else:
+            print("Opção inválida, digite pago, pendente ou atrasado.")
+
 def escolher_tipo():
     while True:
         tipo = input(
@@ -11,7 +22,7 @@ def escolher_tipo():
         if tipo == "entrada":
             return tipo            
         elif tipo in ("saída", "saida"):
-            return tipo
+            return 'saída'
         else:
             print("Opção inválida, digite entrada ou saída.")
 
@@ -32,7 +43,7 @@ def adicionar_movimentacao():
         "data": input("Qual a data da transação? "),
         "descrição": input("Descreva a transação: "),
         "categoria": input("Qual a categoria da transação? "),
-        "status": input("Qual o status da transação? ")
+        "status": definir_status()
     }
 
     transferencias.append(movimentacao)
