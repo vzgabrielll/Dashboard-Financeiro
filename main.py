@@ -26,6 +26,17 @@ def escolher_tipo():
         else:
             print("Opção inválida, digite entrada ou saída.")
 
+def calcular_saldo():
+    saldo = 0
+
+    for movimentacao in transferencias:
+        if movimentacao["tipo"] == "entrada":
+            saldo += movimentacao["valor"]
+        elif movimentacao["tipo"] == "saída":
+            saldo -= movimentacao["valor"]
+
+    return saldo
+        
 def adicionar_movimentacao():
     while True:
         try:
@@ -48,6 +59,7 @@ def adicionar_movimentacao():
 
     transferencias.append(movimentacao)
 
+
 adicionar_movimentacao()
 
 while True:
@@ -63,4 +75,6 @@ while True:
     else:
         print("Opção inválida, digite sim ou não.")
 
+saldo_atual = calcular_saldo()
+print(f"Saldo atual: R$ {saldo_atual:.2f}")
 print(transferencias)
