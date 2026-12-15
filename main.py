@@ -1,3 +1,4 @@
+
 import math
 
 transferencias = []
@@ -5,10 +6,10 @@ transferencias = []
 def definir_status():
     while True:
         status = input(
-            "Qual o status da transação? (Pago/Pendente/Atrasado): "
+            "Qual o status da transação? (Pago/Pendente): "
         ).strip().lower()
 
-        if status in ("pago", "pendente", "atrasado"):
+        if status in ("pago", "pendente"):
             return status
         else:
             print("Opção inválida, digite pago, pendente ou atrasado.")
@@ -60,20 +61,35 @@ def adicionar_movimentacao():
     transferencias.append(movimentacao)
 
 
-adicionar_movimentacao()
-
 while True:
-    resposta = input(
-        "Deseja adicionar outra movimentação? (sim/não): "
-    ).strip().lower()
+    opcao = input(
+        "Digite uma das opções abaixo para prosseguir:\n\n"
+        "1 - Adicionar transação\n"
+        "2 - Ver extrato\n"
+        "0 - Sair\n\n"
+        
+    ).strip()
 
-    if resposta == "sim":
+    if opcao == "1":
         adicionar_movimentacao()
-    elif resposta in ("não", "nao"):
-        print("Encerrando.")
+        while True:
+                resposta = input(
+                    "Deseja adicionar outra movimentação? (sim/não): "
+                ).strip().lower()
+
+                if resposta == "sim":
+                    adicionar_movimentacao()
+                elif resposta in ("não", "nao"):
+                    print("Encerrando.")
+                    break
+                else:
+                    print("Opção inválida, digite sim ou não.")
+    elif opcao == "2":
+        print("Em construção")
+    elif opcao == "0":
         break
     else:
-        print("Opção inválida, digite sim ou não.")
+        print("Opção inválida, tente novamente.")
 
 saldo_atual = calcular_saldo()
 print(f"Saldo atual: R$ {saldo_atual:.2f}")
