@@ -3,6 +3,7 @@ import math
 
 transferencias = []
 
+#Função que define o status da movimenntação
 def definir_status():
     while True:
         status = input(
@@ -12,8 +13,9 @@ def definir_status():
         if status in ("pago", "pendente"):
             return status
         else:
-            print("Opção inválida, digite pago, pendente ou atrasado.")
+            print("Opção inválida, digite pago ou pendente.")
 
+#Função que define o tipo da movimentação
 def escolher_tipo():
     while True:
         tipo = input(
@@ -27,17 +29,20 @@ def escolher_tipo():
         else:
             print("Opção inválida, digite entrada ou saída.")
 
-def calcular_saldo():
+#Função que calcula o saldo
+def calcular_saldo(somente_pagas = True):
     saldo = 0
 
     for movimentacao in transferencias:
-        if movimentacao["tipo"] == "entrada":
-            saldo += movimentacao["valor"]
-        elif movimentacao["tipo"] == "saída":
-            saldo -= movimentacao["valor"]
+        if not somente_pagas or movimentacao["status"] == "pago":
+            if movimentacao["tipo"] == "entrada":
+                saldo += movimentacao["valor"]
+            elif movimentacao["tipo"] == "saída":
+                saldo -= movimentacao["valor"]
 
     return saldo
-        
+
+#Função que adiciona uma movimentação
 def adicionar_movimentacao():
     while True:
         try:
@@ -61,6 +66,7 @@ def adicionar_movimentacao():
     transferencias.append(movimentacao)
 
 
+#Menu de seleção
 while True:
     opcao = input(
         "Digite uma das opções abaixo para prosseguir:\n\n"
@@ -73,17 +79,17 @@ while True:
     if opcao == "1":
         adicionar_movimentacao()
         while True:
-                resposta = input(
-                    "Deseja adicionar outra movimentação? (sim/não): "
-                ).strip().lower()
+            resposta = input(
+                "Deseja adicionar outra movimentação? (sim/não): "
+            ).strip().lower()
 
-                if resposta == "sim":
-                    adicionar_movimentacao()
-                elif resposta in ("não", "nao"):
-                    print("Encerrando.")
-                    break
-                else:
-                    print("Opção inválida, digite sim ou não.")
+            if resposta == "sim":
+                adicionar_movimentacao()
+            elif resposta in ("não", "nao"):
+                print("Voltando ao menu.")
+                break
+            else:
+                print("Opção inválida, digite sim ou não.")
     elif opcao == "2":
         print("Em construção")
     elif opcao == "0":
@@ -91,6 +97,3 @@ while True:
     else:
         print("Opção inválida, tente novamente.")
 
-saldo_atual = calcular_saldo()
-print(f"Saldo atual: R$ {saldo_atual:.2f}")
-print(transferencias)
