@@ -3,7 +3,7 @@ import math
 
 transferencias = []
 
-#Função que define o status da movimenntação
+#Função que define o status da movimentação
 def definir_status():
     while True:
         status = input(
@@ -31,6 +31,7 @@ def escolher_tipo():
 
 #Função que calcula o saldo
 def calcular_saldo(somente_pagas = True):
+    
     saldo = 0
 
     for movimentacao in transferencias:
@@ -41,6 +42,28 @@ def calcular_saldo(somente_pagas = True):
                 saldo -= movimentacao["valor"]
 
     return saldo
+
+#Função que calcula o total das entradas
+def calcular_total(tipo):
+    total = 0
+
+    for movimentacao in transferencias:
+        if movimentacao["tipo"] == tipo:
+            total += movimentacao["valor"]
+
+    return total
+
+#Função que mostra o extrato
+def mostrar_extrato():
+    saldo_real = calcular_saldo(somente_pagas=True)
+    saldo_previsto = calcular_saldo(somente_pagas=False)
+    print(f'Saldo real: R$ {saldo_real:.2f}')
+    print(f'Saldo previsto: R$ {saldo_previsto:.2f}')
+
+    total_entradas = calcular_total("entrada")
+    total_saidas = calcular_total("saída")
+    print(f'Total de entradas: R$ {total_entradas:.2f}')
+    print(f'Total de saídas: R$ {total_saidas:.2f}')
 
 #Função que adiciona uma movimentação
 def adicionar_movimentacao():
@@ -91,7 +114,7 @@ while True:
             else:
                 print("Opção inválida, digite sim ou não.")
     elif opcao == "2":
-        print("Em construção")
+        mostrar_extrato()
     elif opcao == "0":
         break
     else:
